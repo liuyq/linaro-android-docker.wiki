@@ -1,20 +1,20 @@
 1. download the Ubuntu image from here: https://ubuntu.com/download/raspberry-pi
    - here will use Ubuntu 21.10 as an example: ubuntu-21.10-preinstalled-desktop-arm64+raspi.img.xz
-2. install rpi-imager as described here: https://www.raspberrypi.com/software/
+1. install rpi-imager as described here: https://www.raspberrypi.com/software/
    - `$ sudo apt install rpi-imager `
    - dd should work here as well
-3. install the Ubuntu 21.10 images to the sdcard disk
+1. install the Ubuntu 21.10 images to the sdcard disk
    - For `Operating System`, select "Use custom", and then select the file downloaded
    - click the write button, and update the sdcard disk
    - In the settings, you could enable more feature, like enabling ssh, setting user name password, wifi, timezon, keyboard, etc
-4. boot the RaspberryPi4 board with the updated sdcard
+1. boot the RaspberryPi4 board with the updated sdcard
    - select language, keyboard, timezone, username/passwd
-5. install package for the ubuntu system to work
+1. install package for the ubuntu system to work
    - change password for the root account, so that we could recovery when there is any broken problem: sudo su -
    - give the current user the sudo NOPASSWD permission
    - sudo apt-get update && sudo apt-get upgrade
    - sudo apt-get install openssh-server nfs-common nfs-kernel-server vim
-6. Adjusting APT Sources for Multiarch
+1. Adjusting APT Sources for Multiarch
    - https://android.googlesource.com/device/google/cuttlefish/+/HEAD/multiarch-howto.md
    - update /etc/apt/sources.list
         ```
@@ -40,3 +40,15 @@
            x86_64-binfmt-P: Could not open '/lib64/ld-linux-x86-64.so.2': No such file or directory
            14:33:06 rpi4:cuttlefish$
         ```
+1. install jdk, aapt, adb tools for cts/vts packages
+    - sudo apt-get install openjdk-11-jdk aapt
+        ```
+        14:45:49 rpi4:cts-vts$ ./android-cts/tools/cts-tradefed 
+        Unable to find java in path.
+        14:45:54 rpi4:cts-vts$
+        ```
+    - install SDK platform-tools: https://developer.android.com/studio/releases/platform-tools
+    - cts/vts packages: 
+      - https://source.android.com/compatibility/cts/downloads
+      - https://ci.android.com/builds/branches/aosp-master/grid  test_suites_arm64 variant
+    - 
