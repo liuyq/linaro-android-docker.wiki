@@ -8,3 +8,10 @@
    - click the write button, and update the sdcard disk
    - In the settings, you could enable more feature, like enabling ssh, setting user name password, wifi, timezon, keyboard, etc
 4. boot the RaspberryPi4 board with the updated sdcard
+   - select language, keyboard, timezone, username/passwd
+5. install package for the ubuntu system to work
+   - change password for the root account, so that we could recovery when there is any broken problem: sudo su -
+   - give the current user the sudo NOPASSWD permission
+   - sudo apt-get update && sudo apt-get upgrade
+   - sudo apt-get install openssh-server nfs-common nfs-kernel-server
+   - 
