@@ -13,5 +13,6 @@
    - change password for the root account, so that we could recovery when there is any broken problem: sudo su -
    - give the current user the sudo NOPASSWD permission
    - sudo apt-get update && sudo apt-get upgrade
-   - sudo apt-get install openssh-server nfs-common nfs-kernel-server
-   - 
+   - sudo apt-get install openssh-server nfs-common nfs-kernel-server vim
+6. Adjusting APT Sources for Multiarch
+   - https://android.googlesource.com/device/google/cuttlefish/+/HEAD/multiarch-howto.md
