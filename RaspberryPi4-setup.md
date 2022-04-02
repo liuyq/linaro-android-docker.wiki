@@ -51,4 +51,10 @@
     - cts/vts packages: 
       - https://source.android.com/compatibility/cts/downloads
       - https://ci.android.com/builds/branches/aosp-master/grid  test_suites_arm64 variant
-    - 
+1. running cts/vts packages:
+    ```
+    14:55:51 rpi4:cts-vts$ ./android-cts/tools/cts-tradefed 
+    qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+    ./android-cts/tools/cts-tradefed: line 119: 54212 Segmentation fault      (core dumped) ${JAVA_BINARY} $RDBG_FLAG -Xmx6g -XX:+HeapDumpOnOutOfMemoryError -cp ${JAR_PATH} -DCTS_ROOT=${CTS_ROOT} com.android.compatibility.common.tradefed.command.CompatibilityConsole "$@"
+    14:59:32 rpi4:cts-vts$ 
+    ```
