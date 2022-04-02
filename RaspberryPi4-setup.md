@@ -16,3 +16,27 @@
    - sudo apt-get install openssh-server nfs-common nfs-kernel-server vim
 6. Adjusting APT Sources for Multiarch
    - https://android.googlesource.com/device/google/cuttlefish/+/HEAD/multiarch-howto.md
+   - update /etc/apt/sources.list
+        ```
+        #!/bin/bash
+        cp /etc/apt/sources.list /etc/apt/sources.list.bak
+        (
+          (grep ^deb /etc/apt/sources.list | sed 's/deb /deb [arch=arm64] /') && \
+          (grep ^deb /etc/apt/sources.list | sed 's/deb /deb [arch=amd64] /g; s/ports\.ubuntu/archive.ubuntu/g; s/ubuntu-ports/ubuntu/g') \
+        ) | tee /tmp/sources.list
+        mv /tmp/sources.list /etc/apt/sources.list
+        ```
+   - sudo dpkg --add-architecture amd64
+   - sudo apt update
+   - sudo apt install qemu-user-static
+        ```
+          14:11:52 rpi4:.local$ adb devices
+          -bash: /usr/bin/adb: cannot execute binary file: Exec format error
+          14:11:56 rpi4:.local$ 
+        ```
+    - sudo apt install libc6:amd64
+        ```
+           14:33:02 rpi4:cuttlefish$ adb devices
+           x86_64-binfmt-P: Could not open '/lib64/ld-linux-x86-64.so.2': No such file or directory
+           14:33:06 rpi4:cuttlefish$
+        ```
