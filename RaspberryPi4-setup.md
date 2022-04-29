@@ -51,6 +51,7 @@
     - cts/vts packages: 
       - https://source.android.com/compatibility/cts/downloads
       - https://ci.android.com/builds/branches/aosp-master/grid  test_suites_arm64 variant
+    - sudo apt install android-sdk-platform-tools-common for udev rules in /lib/udev/rules.d/51-android.rules 
 1. running cts/vts packages:
     ```
     14:55:51 rpi4:cts-vts$ ./android-cts/tools/cts-tradefed 
