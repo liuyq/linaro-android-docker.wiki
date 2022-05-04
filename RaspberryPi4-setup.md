@@ -48,6 +48,7 @@
         14:45:54 rpi4:cts-vts$
         ```
     - install SDK platform-tools: https://developer.android.com/studio/releases/platform-tools
+      - https://dl.google.com/android/repository/platform-tools_r33.0.1-linux.zip
     - cts/vts packages: 
       - https://source.android.com/compatibility/cts/downloads
       - https://ci.android.com/builds/branches/aosp-master/grid  test_suites_arm64 variant
